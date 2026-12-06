@@ -138,6 +138,19 @@ dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-r
 .pendbox .prog{background:rgba(0,0,0,.08)}
 </style>
 <style>
+/* Reservas: sub-abas e anexos */
+.seg{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 12px;padding:8px 16px}
+.seg .chip{flex:none}.seg .n{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:rgba(0,0,0,.08);font-size:14px;margin-left:4px}
+.seg .chip[aria-pressed=true] .n{background:rgba(255,255,255,.25)}
+.io{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0;padding:10px 0;border-block:1px solid var(--line)}
+.io span{display:block;font-size:13px}.io b{font-size:16px}
+.addr{font-size:17px;margin:4px 0}
+.when2{font-size:16px;font-weight:600;color:var(--pine);margin:2px 0 6px}
+.cd{margin:8px 0 2px}.det{white-space:pre-line;font-size:16px;margin-top:6px;color:var(--mut)}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+dialog.viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+.viewer img{width:100%;height:auto;border-radius:8px;background:#fff}
+.viewer iframe{width:100%;height:70dvh;border:1px solid var(--line);border-radius:8px;background:#fff}
 /* Gastos */
 .total .big{font-family:Fraunces,serif;font-size:38px;line-height:1.05}
 .bal{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
@@ -298,7 +311,9 @@ function shell(){
   render(); route();
 }
 function route(){
-  const h = (location.hash || '#hoje').slice(1), ok = PAGES.includes(h) ? h : 'hoje';
+  let h = (location.hash || '#hoje').slice(1);
+  if (h.startsWith('reservas-')) { const r = h.slice(9); if (RT.some(x => x[0] === r) && r !== rsub) { rsub = r; ls.set('rsub', r); if ($('reservas')) rReservas(); } h = 'reservas'; }
+  const ok = PAGES.includes(h) ? h : 'hoje';
   document.querySelectorAll('section.pg').forEach(s => s.classList.toggle('on', s.id === ok));
   const tab = ok === 'mala' ? 'mais' : ok;
   document.querySelectorAll('nav.bar a').forEach(a => a.toggleAttribute('aria-current', a.dataset.h === tab));
@@ -334,12 +349,12 @@ function rHoje(){
    <div class="wx">${w ? `<div class="t">${Math.round(w.max)}° <span style="font-size:20px;opacity:.8">/ ${Math.round(w.min)}°</span></div><div class="d">${WXT(w.c)}${w.p != null ? ` · chuva ou neve ${w.p}%` : ''}<br>Previsão para ${city}</div>` : `<div class="d">A previsão do tempo para ${city} aparece aqui até 16 dias antes.</div>`}</div></div>`;
   if (nexts.length) {
     const n = nexts[0];
-    h += `<h3 class="sub">Próximo compromisso</h3><button class="bk next" data-edit="${n.id}"><div class="when">${fmtDW(n.date_start)}${n.time_info ? ' · ' + esc(n.time_info) : ''}</div><h4>${esc(n.title)}</h4><div class="k">${esc(KL[n.kind] || n.kind)}${n.person ? ' · ' + esc(n.person) : ''}${n.status !== 'confirmado' ? ' · <b style="color:var(--warnk)">' + (n.status === 'a reservar' ? 'ainda não reservado' : 'aguardando dados') + '</b>' : ''}</div>${n.code ? `<div style="margin-top:8px">Código <span class="code">${esc(n.code)}</span></div>` : ''}</button>`;
+    h += `<h3 class="sub">Próximo compromisso</h3><button class="bk next" data-edit="${n.id}"><div class="when">${fmtDW(n.date_start)}${n.time_info ? ' · ' + esc(n.time_info) : ''}</div><h4>${esc(n.title)}</h4><div class="k">${esc(KL[n.kind] || n.kind)}${n.person ? ' · ' + esc(n.person) : ''}${n.status !== 'confirmado' ? ' · <b style="color:var(--warnk)">' + (n.status === 'a reservar' ? 'ainda não reservado' : 'aguardando dados') + '</b>' : ''}</div>${n.code ? `<div style="margin-top:8px">Código <span class="code">${esc(n.code)}</span></div>` : ''}${(n.attachments || []).length ? `<div style="margin-top:10px"><span class="btn sm" data-att="${n.id}" data-i="0">${n.kind === 'trem' ? 'Ver bilhete' : n.kind === 'voo' ? 'Ver cartão de embarque' : 'Ver comprovante'}</span></div>` : ''}</button>`;
     if (nexts.length > 1) h += nexts.slice(1).map(n => `<button class="bk" data-edit="${n.id}"><div class="ty">${fmtDW(n.date_start)}${n.time_info ? ' · ' + esc(n.time_info) : ''}</div><h4 style="font-size:17px">${esc(n.title)}</h4></button>`).join('');
   }
   if (stay) h += `<h3 class="sub">${mode === 'durante' ? 'Hotel desta noite' : 'Primeiro hotel'}</h3><div class="c stay"><h4>${esc(stay.title)}</h4><div class="addr">${esc(stay.address || stay.city || '')}</div>
    <div class="grid2"><button class="btn" data-taxi="${stay.id}">Mostrar ao motorista</button><a class="btn ghost" href="${route2(stay.address || stay.title)}">Como chegar</a></div></div>`;
-  h += `<div class="mini2" style="margin-top:14px"><a class="c" href="#reservas"><div class="k">Falta reservar</div><div class="big">${D.todos.length - todoDone}</div><div class="prog"><i style="width:${D.todos.length ? todoDone/D.todos.length*100 : 0}%"></i></div><div class="k">${todoDone} de ${D.todos.length} resolvidos</div></a>
+  h += `<div class="mini2" style="margin-top:14px"><a class="c" href="#reservas-pendentes"><div class="k">Falta reservar</div><div class="big">${D.todos.length - todoDone}</div><div class="prog"><i style="width:${D.todos.length ? todoDone/D.todos.length*100 : 0}%"></i></div><div class="k">${todoDone} de ${D.todos.length} resolvidos</div></a>
    <a class="c" href="#mala"><div class="k">Minha mala</div><div class="big">${packed}/${myPack.length}</div><div class="prog"><i style="width:${myPack.length ? packed/myPack.length*100 : 0}%"></i></div><div class="k">itens prontos</div></a></div>
    <div class="c sos"><div><div class="k">Emergência na Alemanha</div><b>112</b> <span class="k">· polícia 110</span></div><a class="btn ghost sm" href="#mais">Mais ajuda</a></div>`;
   $('hoje').innerHTML = h;
@@ -375,34 +390,119 @@ function ckList(key, items, opt){
 const editBtn = key => `<button class="edt" data-tog="${key}">${editing[key] ? 'Concluir' : 'Editar lista'}</button>`;
 
 /* ---------- Reservas ---------- */
+const RT = [
+ ['hoteis','Hotéis','hotel', b => b.kind === 'hotel'],
+ ['trens','Trens','trem', b => b.kind === 'trem'],
+ ['voos','Voos','voo', b => b.kind === 'voo'],
+ ['restaurantes','Restaurantes','restaurante', b => b.kind === 'restaurante'],
+ ['outros','Outros','passeio', b => ['passeio','transfer','outro'].includes(b.kind)],
+ ['pendentes','A reservar',null,null]
+];
+let rsub = ls.get('rsub', 'hoteis');
+const nights = (a, b) => a && b ? Math.round((pd(b) - pd(a)) / 864e5) : 0;
+function attHtml(x, big){
+  const A = x.attachments || [];
+  return `<div class="att">${A.map((a,i) => `<button class="btn ${big ? '' : 'ghost '}sm" data-att="${esc(x.id)}" data-i="${i}">${a.type === 'application/pdf' ? 'Ver PDF' : 'Ver imagem'}${A.length > 1 ? ' ' + (i+1) : ''}</button>`).join('')}<label class="btn ghost sm">${A.length ? '+ Anexo' : (x.kind === 'trem' ? 'Anexar bilhete' : x.kind === 'voo' ? 'Anexar cartão de embarque' : 'Anexar comprovante')}<input type="file" accept="application/pdf,image/*" hidden data-up="${esc(x.id)}"></label></div>`;
+}
 function bCard(x){
   const st = x.status === 'confirmado' ? '<span class="tag ok">Confirmado</span>' : x.status === 'a reservar' ? '<span class="tag no">A reservar</span>' : '<span class="tag no">Aguardando dados</span>';
-  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">${esc(KL[x.kind] || x.kind)}${x.person ? ' · ' + esc(x.person) : ''}</span>${st}</div>
-  <h4>${esc(x.title)}</h4><div class="k">${[x.date_end ? fmtD(x.date_start) + ' → ' + fmtD(x.date_end) : '', esc(x.time_info), x.kind === 'hotel' ? esc(x.address) : ''].filter(Boolean).join(' · ')}</div>
-  <dl>${x.code?`<dt>Código</dt><dd><span class="code" data-copy="${esc(x.code)}">${esc(x.code)}</span></dd>`:''}${x.phone?`<dt>Telefone</dt><dd>${esc(x.phone)}</dd>`:''}${x.details?`<dt>Detalhes</dt><dd style="white-space:pre-line">${esc(x.details)}</dd>`:''}</dl>
-  <div class="row" style="margin-top:10px">${x.kind === 'hotel' ? `<button class="btn sm" data-taxi="${x.id}">Mostrar ao motorista</button>` : ''}${x.kind==='hotel'||x.kind==='restaurante'?`<a class="btn ghost sm" href="${maps((x.address || x.title)+' '+(x.city||''))}">Mapa</a>`:''}<button class="btn ghost sm" data-edit="${x.id}" style="margin-left:auto">Editar</button></div></div>`;
+  const code = x.code ? `<div class="cd">Código <span class="code" data-copy="${esc(x.code)}">${esc(x.code)}</span></div>` : '';
+  const det = x.details ? `<div class="det">${esc(x.details)}</div>` : '';
+  const edit = `<button class="btn ghost sm" data-edit="${x.id}">Editar</button>`;
+  let mid = '', acts = '';
+  if (x.kind === 'hotel') {
+    const n = nights(x.date_start, x.date_end);
+    mid = `<div class="io"><div><span class="k">Check-in</span><b>${fmtDW(x.date_start)}</b></div><div><span class="k">Check-out</span><b>${fmtDW(x.date_end)}</b></div><div><span class="k">Noites</span><b>${n || '—'}</b></div></div>
+     ${x.address ? `<div class="addr">${esc(x.address)}</div>` : ''}${x.phone ? `<div class="k">Tel. ${esc(x.phone)}</div>` : ''}${code}${det}`;
+    acts = `<button class="btn sm" data-taxi="${x.id}">Mostrar ao motorista</button><a class="btn ghost sm" href="${maps(x.address || x.title)}">Mapa</a>${edit}`;
+  } else if (x.kind === 'trem' || x.kind === 'voo') {
+    mid = `<div class="when2">${fmtDW(x.date_start)}${x.time_info ? ' · ' + esc(x.time_info) : ''}</div>${code}${det}`;
+    acts = edit;
+  } else {
+    mid = `<div class="when2">${x.date_start ? fmtDW(x.date_start) : 'Sem data'}${x.time_info ? ' · ' + esc(x.time_info) : ''}${x.city ? ' · ' + esc(x.city) : ''}</div>${code}${det}`;
+    acts = `${x.kind === 'restaurante' ? `<a class="btn ghost sm" href="${maps((x.address || x.title) + ' ' + (x.city || ''))}">Mapa</a>` : ''}${edit}`;
+  }
+  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">${esc(KL[x.kind] || x.kind)}${x.person ? ' · ' + esc(x.person) : ''}${x.city && x.kind !== 'restaurante' && x.kind !== 'outro' && x.kind !== 'passeio' ? ' · ' + esc(x.city) : ''}</span>${st}</div>
+  <h4>${esc(x.title)}</h4>${mid}${attHtml(x, x.kind === 'trem' || x.kind === 'voo')}<div class="row" style="margin-top:10px;justify-content:flex-end">${acts}</div></div>`;
 }
 function rReservas(){
   const done = D.todos.filter(t => t.done).length, n = D.todos.length;
-  const groups = {};
-  for (const b of timeline()) (groups[b.date_start || 'z'] ||= []).push(b);
-  const keys = Object.keys(groups).sort();
-  $('reservas').innerHTML = `<h2>Reservas</h2><p class="lede">Em ordem de data. Toque no código para copiar.</p>
-  <div class="grid2"><label class="btn">Ler comprovante<input type="file" accept="application/pdf,image/*" hidden id="readF"></label><button class="btn ghost" id="addB">Adicionar à mão</button></div>
-  <details class="pendbox"${ls.get('pendOpen', false) ? ' open' : ''} id="pendD"><summary><span>Falta reservar: ${n - done}</span><span>${done} de ${n} ▾</span></summary>
-   <div class="prog"><i style="width:${n?done/n*100:0}%"></i></div>
-   <div class="row" style="justify-content:flex-end">${editBtn('todo')}</div>
-   ${ckList('todo', D.todos, { attr:'data-td', del:'data-tdx', done:t => t.done, text:t => t.text, meta:t => t.who })}
-   <form class="row" id="tdf" style="margin-top:10px"><input id="tdt" placeholder="Novo item" maxlength="140" style="flex:1 1 180px"><select id="tdw" style="width:auto">${['Todos',...D.people.map(p=>p.name)].map(p=>`<option${p===me?' selected':''}>${esc(p)}</option>`).join('')}</select><button class="btn sm">Adicionar</button></form>
-  </details>
-  ${keys.map(k => { const day = DAYS.find(x => x[0] === k); return `<div class="tlh"><b>${k === 'z' ? 'Sem data' : fmtDW(k)}</b><span>${day ? day[1] : ''}</span></div>` + groups[k].map(bCard).join(''); }).join('')}`;
-  $('readF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readDoc(f); };
-  $('pendD').ontoggle = e => ls.set('pendOpen', e.target.open);
-  $('tdf').onsubmit = e => { e.preventDefault(); const t = $('tdt').value.trim(); if (t) act(sb.from('todos').insert({ text:t, who:$('tdw').value })); };
-  $('addB').onclick = () => editBooking(null);
+  const cnt = r => r[3] ? D.bookings.filter(r[3]).length : n - done;
+  const cur = RT.find(r => r[0] === rsub) || RT[0];
+  let body = '';
+  if (!cur[3]) {
+    body = `<div class="prog"><i style="width:${n?done/n*100:0}%"></i></div><div class="row" style="justify-content:space-between"><span class="k">${done} de ${n} resolvidos</span>${editBtn('todo')}</div>
+     ${ckList('todo', D.todos, { attr:'data-td', del:'data-tdx', done:t => t.done, text:t => t.text, meta:t => t.who })}
+     <form class="row" id="tdf" style="margin-top:12px"><input id="tdt" placeholder="Novo item" maxlength="140" style="flex:1 1 180px"><select id="tdw" style="width:auto">${['Todos',...D.people.map(p=>p.name)].map(p=>`<option${p===me?' selected':''}>${esc(p)}</option>`).join('')}</select><button class="btn sm">Adicionar</button></form>`;
+  } else {
+    const L = D.bookings.filter(cur[3]).sort((a,b) => (a.date_start || 'z').localeCompare(b.date_start || 'z') || a.ord - b.ord);
+    const empty = `<div class="empty">Nada aqui ainda. Use "Ler comprovante" ou "Adicionar".</div>`;
+    if (cur[0] === 'voos') {
+      const who = [...D.people.map(p => p.name), null];
+      body = L.length ? who.map(p => { const g = L.filter(b => (b.person || null) === p); return g.length ? `<div class="tlh"><b>${p ? esc(p) : 'Todos'}</b><span>${g.length} ${g.length > 1 ? 'trechos' : 'trecho'}</span></div>` + g.map(bCard).join('') : ''; }).join('') : empty;
+    } else if (cur[0] === 'hoteis') {
+      body = L.length ? L.map(bCard).join('') : empty;
+    } else {
+      const groups = {}; for (const b of L) (groups[b.date_start || 'z'] ||= []).push(b);
+      body = L.length ? Object.keys(groups).sort().map(k => { const day = DAYS.find(x => x[0] === k); return `<div class="tlh"><b>${k === 'z' ? 'Sem data' : fmtDW(k)}</b><span>${day ? day[1] : ''}</span></div>` + groups[k].map(bCard).join(''); }).join('') : empty;
+    }
+  }
+  $('reservas').innerHTML = `<h2>Reservas</h2>
+  <div class="seg" id="rseg">${RT.map(r => `<button class="chip" data-r="${r[0]}" aria-pressed="${r[0] === cur[0]}">${r[1]} <span class="n">${cnt(r)}</span></button>`).join('')}</div>
+  ${cur[3] ? `<div class="grid2" style="margin:4px 0 8px"><label class="btn">Ler comprovante<input type="file" accept="application/pdf,image/*" hidden id="readF"></label><button class="btn ghost" id="addB">+ Adicionar</button></div>` : ''}
+  ${body}`;
+  $('rseg').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; rsub = b.dataset.r; ls.set('rsub', rsub); history.replaceState(null, '', '#reservas-' + rsub); rReservas(); window.scrollTo(0, 0); };
+  const ab = $('rseg').querySelector('[aria-pressed=true]'); if (ab) ab.scrollIntoView({ block:'nearest', inline:'center' });
+  if (cur[3]) {
+    $('readF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readDoc(f); };
+    $('addB').onclick = () => editBooking(null, cur[2]);
+  } else {
+    $('tdf').onsubmit = e => { e.preventDefault(); const t = $('tdt').value.trim(); if (t) act(sb.from('todos').insert({ text:t, who:$('tdw').value })); };
+  }
+  if (navigator.onLine) cacheAtts();
 }
-function editBooking(id){
-  const x = D.bookings.find(b => b.id === id) || { kind:'restaurante', status:'confirmado' };
+
+/* ---------- Anexos (bilhetes) ---------- */
+const attKey = p => 'https://anexos.local/' + encodeURIComponent(p);
+async function attBlob(path){
+  let c; try { c = await caches.open('anexos'); const hit = await c.match(attKey(path)); if (hit) return await hit.blob(); } catch {}
+  const { data, error } = await sb.storage.from('fotos').download(path); if (error) throw error;
+  try { if (c) await c.put(attKey(path), new Response(data, { headers: { 'content-type': data.type } })); } catch {}
+  return data;
+}
+let caching = false;
+async function cacheAtts(){
+  if (caching) return; caching = true;
+  try { for (const b of D.bookings) for (const a of (b.attachments || [])) { try { await attBlob(a.path); } catch {} } } finally { caching = false; }
+}
+async function openAtt(id, i){
+  const b = D.bookings.find(x => x.id === id), a = b && (b.attachments || [])[i]; if (!a) return;
+  const d = $('dlg'); d.className = 'viewer';
+  d.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${esc(b.title)}</b><button class="btn sm" id="vclose">Fechar</button></div><div id="vbody" class="k">Abrindo…</div>`;
+  d.showModal(); $('vclose').onclick = () => { d.close(); d.className = ''; };
+  try {
+    const blob = await attBlob(a.path), url = URL.createObjectURL(blob);
+    $('vbody').innerHTML = a.type === 'application/pdf'
+      ? `<iframe src="${url}" title="Bilhete"></iframe><a class="btn wide" href="${url}" target="_blank" rel="noopener" style="margin-top:10px">Abrir em tela cheia</a>`
+      : `<img src="${url}" alt="Bilhete">`;
+  } catch { $('vbody').textContent = 'Não foi possível abrir. Ele fica disponível sem internet depois de aberto uma vez com conexão.'; }
+}
+async function uploadAtt(file){
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  const blob = isPdf ? file : await shrink(file, 2200), path = `anexos/${crypto.randomUUID()}.${isPdf ? 'pdf' : 'jpg'}`;
+  const { error } = await sb.storage.from('fotos').upload(path, blob, { contentType: isPdf ? 'application/pdf' : 'image/jpeg' });
+  if (error) throw error;
+  return { path, name: file.name, type: isPdf ? 'application/pdf' : 'image/jpeg' };
+}
+async function addAtt(id, file){
+  const b = D.bookings.find(x => x.id === id); if (!b) return;
+  toast('Enviando anexo…');
+  try { const a = await uploadAtt(file); await act(sb.from('bookings').update({ attachments: [...(b.attachments || []), a] }).eq('id', id), 'Anexo salvo'); }
+  catch { toast('O anexo não subiu. Verifique a conexão.'); }
+}
+
+function editBooking(id, kind){
+  const x = D.bookings.find(b => b.id === id) || { kind: kind || 'restaurante', status: kind === 'restaurante' || !kind ? 'confirmado' : 'confirmado', attachments: [] };
   const d = $('dlg'); d.className = '';
   d.innerHTML = `<form method="dialog" id="bf"><h3>${id?'Editar reserva':'Nova reserva'}</h3>
   <label class="f">Tipo</label><select name="kind">${KINDS.map(([k,l])=>`<option value="${k}"${x.kind===k?' selected':''}>${l}</option>`).join('')}</select>
@@ -416,12 +516,15 @@ function editBooking(id){
    <label class="f">Endereço</label><input name="address" value="${esc(x.address)}">
    <label class="f">Telefone</label><input name="phone" value="${esc(x.phone)}" inputmode="tel">
    <label class="f">Detalhes</label><textarea name="details">${esc(x.details)}</textarea></details>
+  ${(x.attachments || []).length ? `<label class="f">Anexos</label>${x.attachments.map((a,i) => `<div class="row" style="justify-content:space-between"><span>${esc(a.name || 'Anexo ' + (i+1))}</span><button type="button" class="edt" data-rmatt="${i}">Remover</button></div>`).join('')}` : ''}
   <div class="row" style="margin-top:16px">${id?'<button type="button" class="btn ghost sm" id="bdel">Apagar</button>':''}<button type="button" class="btn ghost sm" id="bcan" style="margin-left:auto">Cancelar</button><button class="btn sm">Salvar</button></div></form>`;
   d.showModal();
   $('bcan').onclick = () => d.close();
   if (id) $('bdel').onclick = () => { if ($('bdel').dataset.sure) { d.close(); act(sb.from('bookings').delete().eq('id', id), 'Reserva apagada'); } else { $('bdel').dataset.sure = 1; $('bdel').textContent = 'Toque de novo para apagar'; } };
+  let atts = [...(x.attachments || [])];
+  d.querySelectorAll('[data-rmatt]').forEach(btn => btn.onclick = () => { if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = 'Confirmar?'; return; } atts.splice(+btn.dataset.rmatt, 1, null); btn.parentElement.remove(); });
   $('bf').onsubmit = e => {
-    e.preventDefault(); const f = new FormData(e.target), o = {};
+    e.preventDefault(); const f = new FormData(e.target), o = { attachments: atts.filter(Boolean) };
     for (const k of ['kind','title','city','person','date_start','date_end','time_info','code','status','address','phone','details']) o[k] = (f.get(k) || '').trim() || null;
     o.status = o.status || 'confirmado'; d.close();
     act(id ? sb.from('bookings').update(o).eq('id', id) : sb.from('bookings').insert(o), 'Salvo');
@@ -453,6 +556,7 @@ async function readDoc(file){
         city: x.city || null, date_start: dt(x.date_start), date_end: dt(x.date_end), time_info: x.time_info || null, code: x.code || null, details: x.details || null,
         status: ['confirmado','a reservar','pendente'].includes(x.status) ? x.status : 'confirmado' }));
       d.close(); if (!sel.length) return;
+      try { const a = await uploadAtt(file); sel.forEach(x => x.attachments = [a]); } catch {}
       const flyers = [...new Set(sel.filter(x => x.kind === 'voo' && x.person).map(x => x.person))];
       if (flyers.length) await sb.from('bookings').delete().eq('kind','voo').eq('status','pendente').in('person', flyers);
       act(sb.from('bookings').insert(sel), `${sel.length} ${sel.length>1?'reservas salvas':'reserva salva'}`);
@@ -608,11 +712,13 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.td) act(sb.from('todos').update({ done:t.checked }).eq('id', t.dataset.td));
   if (t.dataset.pk) act(sb.from('packing').update({ packed:t.checked }).eq('id', t.dataset.pk));
+  if (t.dataset.up && t.files[0]) { const f = t.files[0]; t.value = ''; addAtt(t.dataset.up, f); }
 });
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-copy],[data-edit],[data-taxi],[data-tog],[data-tdx],[data-pkx],[data-gx],[data-jx],#fab'); if (!t) return;
+  const t = e.target.closest('[data-att],[data-copy],[data-edit],[data-taxi],[data-tog],[data-tdx],[data-pkx],[data-gx],[data-jx],#fab'); if (!t) return;
   const ds = t.dataset;
   if (t.id === 'fab') { newExpense(); return; }
+  if (ds.att) { e.stopPropagation(); openAtt(ds.att, +ds.i); return; }
   if (ds.copy !== undefined) { e.stopPropagation(); try { await navigator.clipboard.writeText(ds.copy); toast('Código copiado'); } catch { toast(ds.copy); } return; }
   if (ds.taxi !== undefined) { taxi(ds.taxi || (stayOn(todayStr()) || stayOn(START) || {}).id); return; }
   if (ds.edit) { editBooking(ds.edit); return; }
