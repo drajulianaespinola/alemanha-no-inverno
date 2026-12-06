@@ -164,6 +164,7 @@ details.day.today{padding:0 14px}
 .hl{margin-top:8px;font-size:16px;line-height:1.4}.hl div{padding:2px 0}
 .more summary{color:var(--mut);font-size:14px;min-height:36px;display:flex;align-items:center}.more div{font-size:15px;color:var(--mut);white-space:pre-line}
 .room{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.pax{border-top:1px solid var(--line);padding:8px 0 0;margin-top:8px}.pax .att{margin:0}
 dialog.viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
 .viewer img{width:100%;height:auto;border-radius:8px;background:#fff}
 .viewer iframe{width:100%;height:70dvh;border:1px solid var(--line);border-radius:8px;background:#fff}
@@ -516,13 +517,19 @@ function hotelCard(g){
   ${g.map((r,i) => `<div class="room"><div class="row" style="justify-content:space-between"><b>${g.length > 1 ? 'Quarto ' + (i+1) : 'Reserva'}${r.person ? ' · ' + esc(r.person) : ''}</b><button class="lnk" data-edit="${r.id}">Editar</button></div>${hlHtml({ highlights: (r.highlights || '').replace(/^1 quarto · /, '') })}${codeHtml(r.code)}${moreHtml(r)}${attHtml(r)}</div>`).join('')}
   <div class="row" style="margin-top:12px"><button class="btn sm" data-taxi="${x.id}">Mostrar ao motorista</button><a class="btn ghost sm" href="${maps(x.address || x.title)}">Mapa</a>${x.phone ? `<span class="k">Tel. ${esc(x.phone)}</span>` : ''}</div></div>`;
 }
+function flightCard(g){
+  const x = g[0];
+  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">Voo · ${g.length} ${g.length > 1 ? 'viajantes' : 'viajante'}</span>${g.some(r => r.status !== 'confirmado') ? stHtml(g.find(r => r.status !== 'confirmado')) : ''}</div>
+  <h4>${esc(x.title)}</h4><div class="when2">${x.date_start ? fmtDW(x.date_start) : 'Sem data'}${x.time_info ? ' · ' + esc(x.time_info) : ''}</div>
+  ${g.map(r => `<div class="pax"><div class="row" style="justify-content:space-between"><b>${esc(r.person || 'Todos')}</b>${r.code ? `<span class="code" data-copy="${esc(r.code)}">${esc(r.code)}</span>` : ''}</div>${r.highlights ? `<div class="k">${esc(r.highlights.replace(/\n/g, ' · '))}</div>` : ''}<div class="row" style="justify-content:space-between">${attHtml(r)}<button class="lnk mut" data-edit="${r.id}">Editar</button></div></div>`).join('')}</div>`;
+}
 function hotelGroups(L){
   const m = new Map(); for (const b of L) { const k = b.title + '|' + b.date_start + '|' + b.date_end; if (!m.has(k)) m.set(k, []); m.get(k).push(b); }
   return [...m.values()];
 }
 function rReservas(){
   const done = D.todos.filter(t => t.done).length, n = D.todos.length;
-  const cnt = r => r[3] ? (r[0] === 'hoteis' ? hotelGroups(D.bookings.filter(r[3])).length : D.bookings.filter(r[3]).length) : n - done;
+  const cnt = r => r[3] ? (r[0] === 'hoteis' ? hotelGroups(D.bookings.filter(r[3])).length : r[0] === 'voos' ? new Set(D.bookings.filter(r[3]).map(b => b.title + '|' + b.date_start + '|' + b.time_info)).size : D.bookings.filter(r[3]).length) : n - done;
   const cur = RT.find(r => r[0] === rsub) || RT[0];
   let body = '';
   if (!cur[3]) {
@@ -533,8 +540,13 @@ function rReservas(){
     const L = D.bookings.filter(cur[3]).sort((a,b) => (a.date_start || 'z').localeCompare(b.date_start || 'z') || a.ord - b.ord);
     const empty = `<div class="empty">Nada aqui ainda. Use "Ler comprovante" ou "Adicionar".</div>`;
     if (cur[0] === 'voos') {
-      const who = [...D.people.map(p => p.name), null];
-      body = L.length ? who.map(p => { const g = L.filter(b => (b.person || null) === p); return g.length ? `<div class="tlh"><b>${p ? esc(p) : 'Todos'}</b><span>${g.length} ${g.length > 1 ? 'trechos' : 'trecho'}</span></div>` + g.map(bCard).join('') : ''; }).join('') : empty;
+      const ordP = n => { const i = D.people.findIndex(p => p.name === n); return i < 0 ? 99 : i; };
+      const groups = new Map();
+      for (const b of L) { const k = b.title + '|' + (b.date_start || '') + '|' + (b.time_info || ''); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); }
+      const G = [...groups.values()].map(g => g.sort((a,b) => ordP(a.person) - ordP(b.person)));
+      const leg = g => !g[0].date_start ? 'sem' : g[0].date_start < '2026-12-28' ? 'ida' : 'volta';
+      const sec = (key, label) => { const gs = G.filter(g => leg(g) === key).sort((a,b) => (a[0].date_start || '').localeCompare(b[0].date_start || '') || (a[0].time_info || '').localeCompare(b[0].time_info || '')); return gs.length ? `<div class="tlh"><b>${label}</b><span>${gs.length} ${gs.length > 1 ? 'voos' : 'voo'}</span></div>` + gs.map(flightCard).join('') : ''; };
+      body = L.length ? sec('ida','Ida') + sec('volta','Volta') + sec('sem','Sem data') : empty;
     } else if (cur[0] === 'hoteis') {
       body = L.length ? hotelGroups(L).map(hotelCard).join('') : empty;
     } else {
