@@ -1,4 +1,4 @@
-const V = 'alemanha-v4';
+const V = 'alemanha-v5';
 const IDX = new URL('index.html', self.registration.scope).href;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
 

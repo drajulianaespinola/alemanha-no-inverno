@@ -13,14 +13,14 @@
 <link rel="icon" href="icon-192.png">
 <title>Alemanha no Inverno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170d0e);--ink:light-dark(#1d1517,#f6eeee);--mut:light-dark(#5f5053,#c4b4b6);--red:#a3162a;--redk:light-dark(#a3162a,#ef6a7b);--pine:light-dark(#1f5a44,#6cc9a2);--card:light-dark(#fbf6f6,#22161a);--line:light-dark(#ecdfe0,#3a2a2e);--warn:light-dark(#fff3d6,#3a2e14);--warnk:light-dark(#7a5400,#f2c66b);--okbg:light-dark(#e2f3ea,#173527)}
 html.lg{zoom:1.18}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:clip}
-h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
 a{color:var(--redk)}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;width:100%}
@@ -32,7 +32,7 @@ textarea{min-height:100px;resize:vertical}
 :focus-visible{outline:3px solid var(--pine);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 header.top{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-header.top b{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+header.top b{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:19px;font-weight:600}
 header.top span{font-size:15px;color:#ffe3e6;white-space:nowrap}
 .off{display:none;background:var(--warn);color:var(--warnk);font-size:15px;padding:8px 18px}.off.on{display:block}
 main{max-width:760px;margin:0 auto;padding:16px 16px 30px}
@@ -85,7 +85,7 @@ dialog label.f{display:block;font-size:15px;color:var(--mut);margin:12px 0 4px}
 .hero h2{font-size:32px;margin:4px 0 6px;color:#fff}
 .hero p{margin:0;color:#ffe9ec}
 .wx{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px}
-.wx .t{font-family:Fraunces,serif;font-size:30px;line-height:1;white-space:nowrap}
+.wx .t{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1;white-space:nowrap}
 .wx .d{font-size:15px;color:#ffe9ec}
 .next{border:2px solid var(--pine)}
 .next .when{font-size:15px;font-weight:600;color:var(--pine)}
@@ -93,14 +93,14 @@ dialog label.f{display:block;font-size:15px;color:var(--mut);margin:12px 0 4px}
 .stay .addr{font-size:17px;margin:4px 0 10px}
 .mini2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .mini2 a{display:block;text-decoration:none;color:inherit}
-.mini2 .big{font-family:Fraunces,serif;font-size:28px;line-height:1.1}
+.mini2 .big{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1.1}
 .prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--pine)}
 .sos{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sos b{font-size:26px;font-family:Fraunces,serif}
+.sos b{font-size:26px;font-family:Inter,system-ui,sans-serif}
 /* Táxi */
 dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;background:#fff;color:#111;padding:calc(24px + env(safe-area-inset-top)) 24px 24px}
 .taxi .de{font-size:22px;color:#444}
-.taxi .nm{font-family:Fraunces,serif;font-size:38px;line-height:1.1;margin:18px 0 10px;color:#111}
+.taxi .nm{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:38px;line-height:1.1;margin:18px 0 10px;color:#111}
 .taxi .ad{font-size:34px;font-weight:600;line-height:1.2;color:#111}
 .taxi .tel{font-size:22px;margin-top:16px;color:#111}
 .taxi .pt{font-size:16px;color:#666;margin-top:24px}
@@ -109,7 +109,7 @@ dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-r
 <style>
 /* Roteiro */
 .day{display:grid;grid-template-columns:66px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-top:1px solid var(--line)}
-.day .d{font-family:Fraunces,serif;font-size:24px;line-height:1;white-space:nowrap}.day .d small{display:block;font:500 14px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.day .d{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1;white-space:nowrap}.day .d small{display:block;font:500 14px Inter,sans-serif;color:var(--mut);margin-top:4px}
 .day h4{font-size:20px;margin:2px 0 4px}
 .day .city{color:var(--redk);font-weight:600;font-size:15px}
 .day.today{background:var(--card);border:2px solid var(--pine);border-radius:16px;padding:16px}
@@ -128,7 +128,7 @@ dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-r
 .edt{background:none;border:0;color:var(--redk);font-weight:600;font-size:15px;min-height:44px;cursor:pointer;padding:0 4px}
 /* Reservas */
 .tlh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.tlh b{font-family:Fraunces,serif;font-size:19px}.tlh span{font-size:15px;color:var(--mut)}
+.tlh b{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:19px}.tlh span{font-size:15px;color:var(--mut)}
 .bk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
 .bk .ty{font-size:14px;font-weight:600;color:var(--mut)}
 .bk h4{font-size:19px;margin:2px 0}
@@ -146,13 +146,19 @@ dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-r
 .io span{display:block;font-size:13px}.io b{font-size:16px}
 .addr{font-size:17px;margin:4px 0}
 .when2{font-size:16px;font-weight:600;color:var(--pine);margin:2px 0 6px}
-.cd{margin:8px 0 2px}.det{white-space:pre-line;font-size:16px;margin-top:6px;color:var(--mut)}
-.att{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cd{margin:6px 0 2px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px}
+.lnk{background:none;border:0;padding:0;color:var(--redk);font-weight:600;font-size:15px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.lnk.mut{color:var(--mut);font-weight:500}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+.hl{margin-top:8px;font-size:16px;line-height:1.4}.hl div{padding:2px 0}
+.more summary{color:var(--mut);font-size:14px;min-height:36px;display:flex;align-items:center}.more div{font-size:15px;color:var(--mut);white-space:pre-line}
+.room{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 dialog.viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
 .viewer img{width:100%;height:auto;border-radius:8px;background:#fff}
 .viewer iframe{width:100%;height:70dvh;border:1px solid var(--line);border-radius:8px;background:#fff}
 /* Gastos */
-.total .big{font-family:Fraunces,serif;font-size:38px;line-height:1.05}
+.total .big{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:38px;line-height:1.05}
 .bal{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
 .bal b.pos{color:var(--pine)}.bal b.neg{color:var(--redk)}
 .tr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:17px}
@@ -166,7 +172,7 @@ dialog.viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border
 .exp .tx{flex:1}.exp .v{text-align:right;white-space:nowrap;font-weight:600}
 .fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;border-radius:99px;padding:14px 22px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:17px}
 /* Diário */
-.dh{font-family:Fraunces,serif;font-size:20px;margin:22px 0 10px}.dh span{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.dh{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:20px;margin:22px 0 10px}.dh span{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:6px}
 .post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
 .post img{display:block;width:100%;height:auto;background:var(--line)}
 .post .in{padding:12px 16px}
@@ -216,7 +222,7 @@ const DAYS = [
  ['2026-12-25','Munique','Viagem de trem','Trem para Munique e check-in no Platzl, ao lado do Hofbräuhaus. Cidade fechada: dia de descanso e refeição com reserva.','Feriado'],
  ['2026-12-26','Munique','Centro histórico','Marienplatz, Frauenkirche, Residenz e Asamkirche. Opção: Märchenbazar no Olympiapark (até 28/12).','Feriado'],
  ['2026-12-27','Leipzig','Viagem de trem','Trem para Leipzig (cerca de 3h15). Nikolaikirche, Thomaskirche (igreja de Bach) e Mädler-Passage. Domingo: lojas fechadas.'],
- ['2026-12-28','Dresden','Viagem de trem','Trem curto para Dresden e check-in no Hyperion am Schloss. Fim de tarde no Augustusmarkt (aberto até 3/1) e terraço Brühl.'],
+ ['2026-12-28','Dresden','Viagem de trem','Trem curto para Dresden e check-in no NYX Hotel (antigo Hyperion), ao lado do castelo. Fim de tarde no Augustusmarkt (aberto até 3/1) e terraço Brühl.'],
  ['2026-12-29','Dresden','Joias barrocas','Frauenkirche, Zwinger, Grünes Gewölbe (horário marcado) e, à noite, Semperoper se houver espetáculo.'],
  ['2026-12-30','Berlim','Viagem de trem','Trem para Berlim (cerca de 2h). Hotel na Friedrichstraße, perto do Gendarmenmarkt: mercado de Natal aberto até 31/12.'],
  ['2026-12-31','Berlim','Réveillon','Portão de Brandemburgo e Unter den Linden de dia. À noite a festa no Portão é lotada e com acesso controlado; jantar reservado é o plano mais tranquilo.','Silvester'],
@@ -400,34 +406,37 @@ const RT = [
 ];
 let rsub = ls.get('rsub', 'hoteis');
 const nights = (a, b) => a && b ? Math.round((pd(b) - pd(a)) / 864e5) : 0;
-function attHtml(x, big){
-  const A = x.attachments || [];
-  return `<div class="att">${A.map((a,i) => `<button class="btn ${big ? '' : 'ghost '}sm" data-att="${esc(x.id)}" data-i="${i}">${a.type === 'application/pdf' ? 'Ver PDF' : 'Ver imagem'}${A.length > 1 ? ' ' + (i+1) : ''}</button>`).join('')}<label class="btn ghost sm">${A.length ? '+ Anexo' : (x.kind === 'trem' ? 'Anexar bilhete' : x.kind === 'voo' ? 'Anexar cartão de embarque' : 'Anexar comprovante')}<input type="file" accept="application/pdf,image/*" hidden data-up="${esc(x.id)}"></label></div>`;
+function attHtml(x){
+  const A = x.attachments || [], lab = x.kind === 'trem' ? 'Bilhete' : x.kind === 'voo' ? 'Cartão de embarque' : 'Comprovante';
+  return `<div class="att">${A.map((a,i) => `<button class="lnk" data-att="${esc(x.id)}" data-i="${i}">${lab}${A.length > 1 ? ' ' + (i+1) : ''} (${a.type === 'application/pdf' ? 'PDF' : 'imagem'})</button>`).join('')}<label class="lnk mut">${A.length ? '+ anexo' : '+ anexar ' + lab.toLowerCase()}<input type="file" accept="application/pdf,image/*" hidden data-up="${esc(x.id)}"></label></div>`;
 }
+const hlHtml = x => x.highlights ? `<div class="hl">${x.highlights.split('\n').filter(Boolean).slice(0,3).map(l => `<div>${esc(l)}</div>`).join('')}</div>` : '';
+const moreHtml = x => x.details ? `<details class="more"><summary>Mais detalhes</summary><div>${esc(x.details)}</div></details>` : '';
+const codeHtml = c => c ? `<div class="cd"><span class="k">Código</span> <span class="code" data-copy="${esc(c)}">${esc(c)}</span></div>` : '';
+const stHtml = x => x.status === 'confirmado' ? '' : `<span class="tag no">${x.status === 'a reservar' ? 'A reservar' : 'Aguardando dados'}</span>`;
 function bCard(x){
-  const st = x.status === 'confirmado' ? '<span class="tag ok">Confirmado</span>' : x.status === 'a reservar' ? '<span class="tag no">A reservar</span>' : '<span class="tag no">Aguardando dados</span>';
-  const code = x.code ? `<div class="cd">Código <span class="code" data-copy="${esc(x.code)}">${esc(x.code)}</span></div>` : '';
-  const det = x.details ? `<div class="det">${esc(x.details)}</div>` : '';
-  const edit = `<button class="btn ghost sm" data-edit="${x.id}">Editar</button>`;
-  let mid = '', acts = '';
-  if (x.kind === 'hotel') {
-    const n = nights(x.date_start, x.date_end);
-    mid = `<div class="io"><div><span class="k">Check-in</span><b>${fmtDW(x.date_start)}</b></div><div><span class="k">Check-out</span><b>${fmtDW(x.date_end)}</b></div><div><span class="k">Noites</span><b>${n || '—'}</b></div></div>
-     ${x.address ? `<div class="addr">${esc(x.address)}</div>` : ''}${x.phone ? `<div class="k">Tel. ${esc(x.phone)}</div>` : ''}${code}${det}`;
-    acts = `<button class="btn sm" data-taxi="${x.id}">Mostrar ao motorista</button><a class="btn ghost sm" href="${maps(x.address || x.title)}">Mapa</a>${edit}`;
-  } else if (x.kind === 'trem' || x.kind === 'voo') {
-    mid = `<div class="when2">${fmtDW(x.date_start)}${x.time_info ? ' · ' + esc(x.time_info) : ''}</div>${code}${det}`;
-    acts = edit;
-  } else {
-    mid = `<div class="when2">${x.date_start ? fmtDW(x.date_start) : 'Sem data'}${x.time_info ? ' · ' + esc(x.time_info) : ''}${x.city ? ' · ' + esc(x.city) : ''}</div>${code}${det}`;
-    acts = `${x.kind === 'restaurante' ? `<a class="btn ghost sm" href="${maps((x.address || x.title) + ' ' + (x.city || ''))}">Mapa</a>` : ''}${edit}`;
-  }
-  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">${esc(KL[x.kind] || x.kind)}${x.person ? ' · ' + esc(x.person) : ''}${x.city && x.kind !== 'restaurante' && x.kind !== 'outro' && x.kind !== 'passeio' ? ' · ' + esc(x.city) : ''}</span>${st}</div>
-  <h4>${esc(x.title)}</h4>${mid}${attHtml(x, x.kind === 'trem' || x.kind === 'voo')}<div class="row" style="margin-top:10px;justify-content:flex-end">${acts}</div></div>`;
+  const sub = x.kind === 'trem' || x.kind === 'voo' ? fmtDW(x.date_start) : x.date_start ? fmtDW(x.date_start) : 'Sem data';
+  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">${esc(KL[x.kind] || x.kind)}${x.person ? ' · ' + esc(x.person) : ''}</span>${stHtml(x)}</div>
+  <h4>${esc(x.title)}</h4><div class="when2">${sub}${x.time_info ? ' · ' + esc(x.time_info) : ''}</div>
+  ${codeHtml(x.code)}${hlHtml(x)}${x.phone && x.kind !== 'hotel' ? `<div class="k">Tel. ${esc(x.phone)}</div>` : ''}${moreHtml(x)}
+  <div class="foot">${attHtml(x)}<div class="row">${x.kind === 'restaurante' ? `<a class="lnk" href="${maps((x.address || x.title) + ' ' + (x.city || ''))}">Mapa</a>` : ''}<button class="lnk" data-edit="${x.id}">Editar</button></div></div></div>`;
+}
+function hotelCard(g){
+  const x = g[0], n = nights(x.date_start, x.date_end);
+  return `<div class="bk" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="ty">Hotel · ${esc(x.city || '')}</span>${g.some(r => r.status !== 'confirmado') ? stHtml(g.find(r => r.status !== 'confirmado')) : ''}</div>
+  <h4>${esc(x.title)}</h4>
+  <div class="io"><div><span class="k">Check-in</span><b>${fmtDW(x.date_start)}</b></div><div><span class="k">Check-out</span><b>${fmtDW(x.date_end)}</b></div><div><span class="k">Noites</span><b>${n || '—'}</b></div></div>
+  ${x.time_info ? `<div class="k">${esc(x.time_info)}</div>` : ''}${x.address ? `<div class="addr">${esc(x.address)}</div>` : ''}
+  ${g.map((r,i) => `<div class="room"><div class="row" style="justify-content:space-between"><b>${g.length > 1 ? 'Quarto ' + (i+1) : 'Reserva'}${r.person ? ' · ' + esc(r.person) : ''}</b><button class="lnk" data-edit="${r.id}">Editar</button></div>${hlHtml({ highlights: (r.highlights || '').replace(/^1 quarto · /, '') })}${codeHtml(r.code)}${moreHtml(r)}${attHtml(r)}</div>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn sm" data-taxi="${x.id}">Mostrar ao motorista</button><a class="btn ghost sm" href="${maps(x.address || x.title)}">Mapa</a>${x.phone ? `<span class="k">Tel. ${esc(x.phone)}</span>` : ''}</div></div>`;
+}
+function hotelGroups(L){
+  const m = new Map(); for (const b of L) { const k = b.title + '|' + b.date_start + '|' + b.date_end; if (!m.has(k)) m.set(k, []); m.get(k).push(b); }
+  return [...m.values()];
 }
 function rReservas(){
   const done = D.todos.filter(t => t.done).length, n = D.todos.length;
-  const cnt = r => r[3] ? D.bookings.filter(r[3]).length : n - done;
+  const cnt = r => r[3] ? (r[0] === 'hoteis' ? hotelGroups(D.bookings.filter(r[3])).length : D.bookings.filter(r[3]).length) : n - done;
   const cur = RT.find(r => r[0] === rsub) || RT[0];
   let body = '';
   if (!cur[3]) {
@@ -441,7 +450,7 @@ function rReservas(){
       const who = [...D.people.map(p => p.name), null];
       body = L.length ? who.map(p => { const g = L.filter(b => (b.person || null) === p); return g.length ? `<div class="tlh"><b>${p ? esc(p) : 'Todos'}</b><span>${g.length} ${g.length > 1 ? 'trechos' : 'trecho'}</span></div>` + g.map(bCard).join('') : ''; }).join('') : empty;
     } else if (cur[0] === 'hoteis') {
-      body = L.length ? L.map(bCard).join('') : empty;
+      body = L.length ? hotelGroups(L).map(hotelCard).join('') : empty;
     } else {
       const groups = {}; for (const b of L) (groups[b.date_start || 'z'] ||= []).push(b);
       body = L.length ? Object.keys(groups).sort().map(k => { const day = DAYS.find(x => x[0] === k); return `<div class="tlh"><b>${k === 'z' ? 'Sem data' : fmtDW(k)}</b><span>${day ? day[1] : ''}</span></div>` + groups[k].map(bCard).join(''); }).join('') : empty;
@@ -513,6 +522,7 @@ function editBooking(id, kind){
   <label class="f">Código de reserva</label><input name="code" value="${esc(x.code)}" autocapitalize="characters">
   <label class="f">Status</label><select name="status">${['confirmado','a reservar','pendente'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select>
   <details style="margin-top:12px"><summary class="k" style="min-height:40px;display:flex;align-items:center">Endereço, telefone e detalhes ▾</summary>
+   <label class="f">Destaques (até 2 linhas)</label><textarea name="highlights" style="min-height:70px">${esc(x.highlights)}</textarea>
    <label class="f">Endereço</label><input name="address" value="${esc(x.address)}">
    <label class="f">Telefone</label><input name="phone" value="${esc(x.phone)}" inputmode="tel">
    <label class="f">Detalhes</label><textarea name="details">${esc(x.details)}</textarea></details>
@@ -525,7 +535,7 @@ function editBooking(id, kind){
   d.querySelectorAll('[data-rmatt]').forEach(btn => btn.onclick = () => { if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = 'Confirmar?'; return; } atts.splice(+btn.dataset.rmatt, 1, null); btn.parentElement.remove(); });
   $('bf').onsubmit = e => {
     e.preventDefault(); const f = new FormData(e.target), o = { attachments: atts.filter(Boolean) };
-    for (const k of ['kind','title','city','person','date_start','date_end','time_info','code','status','address','phone','details']) o[k] = (f.get(k) || '').trim() || null;
+    for (const k of ['kind','title','city','person','date_start','date_end','time_info','code','status','highlights','address','phone','details']) o[k] = (f.get(k) || '').trim() || null;
     o.status = o.status || 'confirmado'; d.close();
     act(id ? sb.from('bookings').update(o).eq('id', id) : sb.from('bookings').insert(o), 'Salvo');
   };
@@ -546,14 +556,14 @@ async function readDoc(file){
     const L = (data && data.bookings) || [];
     if (!L.length) throw new Error('Não encontrei reservas neste arquivo.');
     d.innerHTML = `<h3>Encontrei ${L.length} ${L.length>1?'itens':'item'}</h3><p class="k">Desmarque o que não quiser salvar. Depois dá para editar cada um.</p>
-    <ul class="ck" style="margin:12px 0">${L.map((x,i) => `<li><label><input type="checkbox" data-ri="${i}" checked><div class="tx"><b>${esc(x.title)}</b><div class="meta">${esc(KL[x.kind]||x.kind)}${x.person?' · '+esc(x.person):''}${x.date_start?' · '+fmtD(x.date_start):''}${x.time_info?' · '+esc(x.time_info):''}${x.code?' · código '+esc(x.code):''}</div>${x.details?`<div class="meta" style="white-space:pre-line">${esc(x.details)}</div>`:''}</div></label></li>`).join('')}</ul>
+    <ul class="ck" style="margin:12px 0">${L.map((x,i) => `<li><label><input type="checkbox" data-ri="${i}" checked><div class="tx"><b>${esc(x.title)}</b><div class="meta">${esc(KL[x.kind]||x.kind)}${x.person?' · '+esc(x.person):''}${x.date_start?' · '+fmtD(x.date_start):''}${x.time_info?' · '+esc(x.time_info):''}${x.code?' · código '+esc(x.code):''}</div>${x.highlights?`<div class="meta" style="white-space:pre-line">${esc(x.highlights)}</div>`:''}</div></label></li>`).join('')}</ul>
     <div class="row"><button class="btn ghost sm" id="rcan" style="margin-left:auto">Cancelar</button><button class="btn sm" id="rsave">Salvar</button></div>`;
     $('rcan').onclick = () => d.close();
     $('rsave').onclick = async () => {
       const okKinds = KINDS.map(k => k[0]), names = D.people.map(p => p.name), dt = v => /^\d{4}-\d{2}-\d{2}$/.test(v||'') ? v : null;
       const sel = [...d.querySelectorAll('[data-ri]')].filter(c => c.checked).map(c => L[+c.dataset.ri]).map(x => ({
         kind: okKinds.includes(x.kind) ? x.kind : 'outro', person: names.includes(x.person) ? x.person : null, title: String(x.title || 'Reserva').slice(0,200),
-        city: x.city || null, date_start: dt(x.date_start), date_end: dt(x.date_end), time_info: x.time_info || null, code: x.code || null, details: x.details || null,
+        city: x.city || null, date_start: dt(x.date_start), date_end: dt(x.date_end), time_info: x.time_info || null, code: x.code || null, details: x.details || null, highlights: x.highlights || null, phone: x.phone || null,
         status: ['confirmado','a reservar','pendente'].includes(x.status) ? x.status : 'confirmado' }));
       d.close(); if (!sel.length) return;
       try { const a = await uploadAtt(file); sel.forEach(x => x.attachments = [a]); } catch {}
@@ -689,7 +699,7 @@ function rMais(){
    <button class="c" id="lgB" style="text-align:left;margin:0;cursor:pointer"><div class="k">Tamanho da letra</div><h4>${lg ? 'Grande' : 'Normal'}</h4><div class="k">toque para trocar</div></button></div>
   <button class="btn wide" data-taxi="" style="margin-top:12px">Mostrar endereço do hotel ao motorista</button>
   <h3 class="sub">Emergência</h3>
-  <div class="c"><dl><dt>Emergência</dt><dd><b style="font-size:22px">112</b> (ambulância e bombeiros)</dd><dt>Polícia</dt><dd><b style="font-size:22px">110</b></dd><dt>Seguro 24h</dt><dd class="pend">a preencher com a apólice</dd></dl></div>
+  <div class="c"><dl><dt>Emergência</dt><dd><b style="font-size:22px">112</b> (ambulância e bombeiros)</dd><dt>Polícia</dt><dd><b style="font-size:22px">110</b></dd>${docs.filter(d => d.kind === 'seguro' && d.phone).map(d => `<dt>Seguro 24h${d.person ? ' (' + esc(d.person) + ')' : ''}</dt><dd><b>${esc(d.phone)}</b></dd>`).join('') || '<dt>Seguro 24h</dt><dd class="pend">a preencher com a apólice</dd>'}</dl></div>
   <h3 class="sub">Documentos e seguro</h3>${docs.length ? docs.map(bCard).join('') : '<div class="empty">Apólices e validades dos passaportes entram aqui.</div>'}
   <div class="c" style="margin-top:12px"><h4>Regras de entrada (brasileiros, turismo)</h4><ul class="t">
    <li>Passaporte válido por pelo menos 3 meses após a saída do Espaço Schengen e emitido há menos de 10 anos.</li>
