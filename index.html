@@ -108,14 +108,24 @@ dialog.taxi{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-r
 </style>
 <style>
 /* Roteiro */
-.day{display:grid;grid-template-columns:66px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.day{border-top:1px solid var(--line)}
 .day .d{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1;white-space:nowrap}.day .d small{display:block;font:500 14px Inter,sans-serif;color:var(--mut);margin-top:4px}
 .day h4{font-size:20px;margin:2px 0 4px}
 .day .city{color:var(--redk);font-weight:600;font-size:15px}
-.day.today{background:var(--card);border:2px solid var(--pine);border-radius:16px;padding:16px}
+.day.today{background:var(--card);border:2px solid var(--pine);border-radius:16px}
 .hol{font-size:13px;font-weight:600;color:var(--warnk);background:var(--warn);border-radius:99px;padding:1px 9px;margin-left:6px;white-space:nowrap}
 .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mini span{font-size:14px;background:var(--okbg);color:var(--pine);border-radius:8px;padding:3px 9px}.mini span.no{background:var(--warn);color:var(--warnk)}
-.dayact{margin-top:10px}
+
+details.day{display:block;padding:0}details.day>summary{display:grid;grid-template-columns:66px minmax(0,1fr);gap:2px 14px;padding:16px 0;cursor:pointer}
+details.day.today{padding:0 14px}
+.dbody{padding:0 0 16px 80px}
+@media(max-width:420px){.dbody{padding-left:0}}
+.per{margin-top:12px}.pl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--redk);margin-bottom:4px}
+.it{padding:6px 0;border-bottom:1px dashed var(--line)}.it:last-child{border-bottom:0}.it.off b{color:var(--mut)}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.st.ok{background:var(--okbg);color:var(--pine)}.st.fx{background:light-dark(#f3e3e5,#3a1c21);color:var(--redk)}.st.r{background:var(--warn);color:var(--warnk)}
+.tip{margin-top:12px;background:var(--warn);color:var(--warnk);border-radius:12px;padding:10px 12px;font-size:15px}
+.plan{padding-top:4px}
 /* Listas */
 .ck{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ck li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -216,19 +226,87 @@ if (ls.get('lg', false)) document.documentElement.classList.add('lg');
 const START = '2026-12-22', END = '2027-01-03';
 const GEO = { Nuremberg:[49.45,11.08], Munique:[48.14,11.58], Leipzig:[51.34,12.37], Dresden:[51.05,13.74], Berlim:[52.52,13.40] };
 const DAYS = [
- ['2026-12-22','Nuremberg','Chegada','Pouso em Nuremberg (NUE) às 18h15. Metrô U2 até a Hauptbahnhof (cerca de 12 min); o Drei Raben fica a poucos passos. Se der ânimo, primeira volta no Christkindlesmarkt (aberto até 21h).'],
- ['2026-12-23','Nuremberg','Cidade antiga e mercado','Castelo imperial (Kaiserburg), igrejas de St. Sebald e St. Lorenz, Markt der Partnerstädte e Kinderweihnacht. Provar Lebkuchen e Rostbratwurst.'],
- ['2026-12-24','Nuremberg','Véspera de Natal','Mercado e lojas fecham no início da tarde. À tarde, culto de Natal (Christvesper) numa das igrejas históricas. Ceia só com reserva.','Heiligabend'],
- ['2026-12-25','Munique','Viagem de trem','Trem para Munique e check-in no Platzl, ao lado do Hofbräuhaus. Cidade fechada: dia de descanso e refeição com reserva.','Feriado'],
- ['2026-12-26','Munique','Centro histórico','Marienplatz, Frauenkirche, Residenz e Asamkirche. Opção: Märchenbazar no Olympiapark (até 28/12).','Feriado'],
- ['2026-12-27','Leipzig','Viagem de trem','Trem para Leipzig (cerca de 3h15). Nikolaikirche, Thomaskirche (igreja de Bach) e Mädler-Passage. Domingo: lojas fechadas.'],
- ['2026-12-28','Dresden','Viagem de trem','Trem curto para Dresden e check-in no NYX Hotel (antigo Hyperion), ao lado do castelo. Fim de tarde no Augustusmarkt (aberto até 3/1) e terraço Brühl.'],
- ['2026-12-29','Dresden','Joias barrocas','Frauenkirche, Zwinger, Grünes Gewölbe (horário marcado) e, à noite, Semperoper se houver espetáculo.'],
- ['2026-12-30','Berlim','Viagem de trem','Trem para Berlim (cerca de 2h). Hotel na Friedrichstraße, perto do Gendarmenmarkt: mercado de Natal aberto até 31/12.'],
- ['2026-12-31','Berlim','Réveillon','Portão de Brandemburgo e Unter den Linden de dia. À noite a festa no Portão é lotada e com acesso controlado; jantar reservado é o plano mais tranquilo.','Silvester'],
- ['2027-01-01','Berlim','Ano-Novo','Dia calmo. Ilha dos Museus (confirmar abertura) ou passeio panorâmico.','Feriado'],
- ['2027-01-02','Berlim','Memória e cúpula','Cúpula do Reichstag (agendada), Memorial do Holocausto, Checkpoint Charlie e East Side Gallery.'],
- ['2027-01-03','Berlim','Volta para casa','Check-out e traslado ao aeroporto. Horário do voo a confirmar.']
+ ['2026-12-22','Nuremberg','Chegada','Pouso às 18h15, hotel ao lado da estação e primeira volta no mercado de Natal.','',[
+   ['Noite',[['Chegada a Nuremberg (NUE) 18h15','Metrô U2 até a Hauptbahnhof (cerca de 12 min). O Drei Raben fica a poucos passos da estação.',''],
+            ['Christkindlesmarkt','Aberto até 21h no Hauptmarkt. Bom para um Glühwein e as salsichinhas de Nuremberg no pão (Drei im Weggla).','ok']]]],
+  'Dia de chegada: só o essencial.'],
+ ['2026-12-23','Nuremberg','Castelo e mercado','Último dia com tudo aberto antes do Natal: castelo, mercado e lojas.','',[
+   ['Manhã',[['Kaiserburg (castelo imperial)','Aberto 10h–16h. Fecha em 24, 25 e 31/12, então hoje é o dia. Vista da cidade do alto da muralha.','ok'],
+             ['Subida pela cidade antiga','Descer pela Burgstraße, passando pela casa de Albrecht Dürer e pelas casas de enxaimel.','']]],
+   ['Tarde',[['Christkindlesmarkt e Markt der Partnerstädte','Mercado principal 10h–21h. O mercado das cidades-irmãs, ao lado, tem hoje o último dia.','ok'],
+             ['Igrejas de St. Sebald e St. Lorenz','Góticas, a poucos minutos uma da outra.','ok'],
+             ['Compras','Último dia de comércio normal: Lebkuchen (Schmidt ou Wicklein) e presentes.','']]],
+   ['Noite',[['Jantar típico','Bratwurst Röslein ou Zum Gulden Stern (sugestão, vale reservar).','r']]]],
+  'Se o tempo apertar, priorize castelo de manhã e mercado à tarde.'],
+ ['2026-12-24','Nuremberg','Véspera de Natal','Mercado só até 14h; à tarde tudo fecha e a cidade vai para os cultos.','Heiligabend',[
+   ['Manhã',[['Christkindlesmarkt, último dia','Aberto 10h–14h. Em 2025 houve uma celebração ecumênica com o Christkind ao meio-dia (confirmar).','ok'],
+             ['Kaiserburg','Fechada hoje.','x']]],
+   ['Tarde',[['Culto de Natal (Christvesper)','As igrejas do centro costumam ter cultos entre 15h e 17h. Confirmar horários perto da data.',''],
+             ['Lojas e museus','Fecham no início da tarde.','x']]],
+   ['Noite',[['Ceia de Natal','Quase todos os restaurantes fecham. Só com reserva feita antes.','r']]]],
+  'Comprar lanches e água de manhã: à noite e no dia 25 quase nada abre.'],
+ ['2026-12-25','Munique','Trem para Munique','Viagem de manhã e cidade fechada: dia calmo.','Feriado',[
+   ['Manhã',[['Trem ICE 1503','Sai 10h25 de Nürnberg Hbf, chega 11h31 em München Hbf. Vagão 38, lugares 83–86.','ok']]],
+   ['Tarde',[['Check-in no Platzl (15h)','Ao lado do Hofbräuhaus, a 2 min do Marienplatz.',''],
+             ['Passeio a pé','Marienplatz, Neues Rathaus, Frauenkirche (igrejas abertas).','ok'],
+             ['Residenz e Deutsches Museum','Fechados hoje.','x']]],
+   ['Noite',[['Jantar de Natal','Hofbräuhaus ou Augustiner (sugestões; reservar mesa).','r']]]],
+  'Comércio fechado o dia todo.'],
+ ['2026-12-26','Munique','Palácios e museus','Segundo dia de feriado: lojas fechadas, mas Residenz e Deutsches Museum abrem.','Feriado',[
+   ['Manhã',[['Residenz e Schatzkammer','Palácio dos reis da Baviera e tesouro. Aberto 10h–17h (última entrada 16h).','ok']]],
+   ['Tarde',[['Deutsches Museum','Aberto hoje, 9h–17h. Ou, se preferir algo leve, Asamkirche e Viktualienmarkt (barracas fechadas).','ok']]],
+   ['Noite',[['Jantar','Augustiner Klosterwirt ou Schneider Bräuhaus (sugestões; reservar).','r']]]],
+  'Lojas fechadas (2º feriado de Natal).'],
+ ['2026-12-27','Leipzig','Trem para Leipzig','Domingo: trem cedo, tarde a pé pelo centro e jantar histórico.','',[
+   ['Manhã',[['Trem ICE 600','Sai 08h56 (plataforma 23), chega 12h04 em Leipzig Hbf. Vagão 11, lugares 112, 113, 115 e 116.','ok']]],
+   ['Tarde',[['Check-in NH Leipzig Zentrum (15h)','Burgplatz 5, no centro.',''],
+             ['Centro histórico a pé','Thomaskirche (túmulo de Bach), Nikolaikirche (berço das manifestações de 1989), praça do Mercado e Mädler-Passage.','ok']]],
+   ['Noite',[['Auerbachs Keller','Adega do Fausto de Goethe, na Mädler-Passage.','r']]]],
+  'Domingo: comércio fechado.'],
+ ['2026-12-28','Dresden','Trem e tesouros','Chegada ao meio-dia e tarde no castelo: segunda é o dia certo para o Grünes Gewölbe.','',[
+   ['Manhã',[['Trem IC 2025','Sai 11h40 de Leipzig Hbf, chega 12h47 em Dresden Hbf. Vagão 5, lugares 63–66.','ok']]],
+   ['Tarde',[['NYX Hotel (antigo Hyperion)','Schloßstraße 16, colado ao castelo. Da estação, táxi curto ou bonde.',''],
+             ['Residenzschloss: Grünes Gewölbe','Abre às segundas e fecha às terças. O Histórico exige ingresso com horário; o Novo é mais fácil.','r'],
+             ['Pátio do Zwinger','Passeio pelo pátio. A galeria de pinturas fecha às segundas.','']]],
+   ['Noite',[['Augustusmarkt e Terraço Brühl','O mercado vai até 3/1. Terraço iluminado sobre o Elba.','ok']]]],
+  'Terça o castelo fecha: não deixe o Grünes Gewölbe para amanhã.'],
+ ['2026-12-29','Dresden','Arte e cúpula','Dia inteiro a pé pela cidade barroca.','',[
+   ['Manhã',[['Gemäldegalerie Alte Meister','A Madona Sistina de Rafael. Aberta de terça a domingo, 10h–17h.','r']]],
+   ['Tarde',[['Frauenkirche','Igreja aberta, entrada gratuita. Subida à cúpula: no inverno, seg–sáb 10h–16h (ingresso à parte).','ok'],
+             ['Neumarkt e Fürstenzug','O mural de porcelana dos príncipes da Saxônia, a 2 min do hotel.','']]],
+   ['Noite',[['Semperoper ou jantar','Récita, se houver na data; ou jantar no Sophienkeller.','r']]]],
+  'Residenzschloss fechado (terça).'],
+ ['2026-12-30','Berlim','Trem para Berlim','Chegada no início da tarde, mercado de Natal e Reichstag à noite.','',[
+   ['Manhã',[['Trem RJ 178','Sai 10h53 de Dresden Hbf (plataforma 12), chega 12h28 em Berlin Hbf.','ok']]],
+   ['Tarde',[['Check-in NH Collection Friedrichstraße (15h)','Ao lado da estação Friedrichstraße.',''],
+             ['Gendarmenmarkt e Unter den Linden','Mercado de Natal até 31/12; seguir a pé até o Portão de Brandemburgo ao entardecer.','ok']]],
+   ['Noite',[['Cúpula do Reichstag','Grátis, só com registro antecipado. Aberta à noite.','r']]]],
+  ''],
+ ['2026-12-31','Berlim','Réveillon','Museus estatais fechados; dia leve e noite de festa.','Silvester',[
+   ['Manhã',[['Memorial do Holocausto','O campo de estelas fica sempre aberto.','ok'],
+             ['Ilha dos Museus','Todos os museus estatais fechados hoje.','x']]],
+   ['Tarde',[['Gendarmenmarkt (último dia)','Bom para o último Glühwein do ano.','ok'],
+             ['Cúpula do Reichstag','Hoje fecha às 16h (última entrada 14h30).',''],
+             ['Descanso no hotel','A noite é longa.','']]],
+   ['Noite',[['Jantar de Réveillon','Lutter & Wegner ou Borchardt, perto do hotel (reservar).','r'],
+             ['Fogos à meia-noite','Festa no Portão de Brandemburgo: gratuita, só com ingresso e muito lotada. Alternativa calma: ver de longe, perto do hotel.','']]]],
+  'Comércio fecha cedo.'],
+ ['2027-01-01','Berlim','Ano-Novo','Manhã livre e museus a partir do meio-dia.','Feriado',[
+   ['Manhã',[['Descanso','A cidade acorda tarde.','']]],
+   ['Tarde',[['Ilha dos Museus','Museus estatais abertos 12h–18h. Neues Museum (busto de Nefertiti) com ingresso com horário.','r']]],
+   ['Noite',[['Jantar tranquilo','Restaurantes do hotel ou da Friedrichstraße.','']]]],
+  ''],
+ ['2027-01-02','Berlim','História e vista','Último dia completo.','',[
+   ['Manhã',[['Cúpula do Reichstag','Se não deu no dia 30.','r'],
+             ['Centro de informações do Memorial do Holocausto','Por baixo do campo de estelas.','']]],
+   ['Tarde',[['Checkpoint Charlie e Topographie des Terrors','Exposição gratuita sobre o regime nazista.','ok'],
+             ['East Side Gallery','O maior trecho preservado do Muro, com murais.','ok']]],
+   ['Noite',[['Torre de TV (Fernsehturm)','Vista de 200 m ao pôr do sol; ingresso com horário.','r']]]],
+  ''],
+ ['2027-01-03','Berlim','Volta para casa','Check-out até 12h e ida ao aeroporto.','',[
+   ['Manhã',[['Check-out (até 12h)','',''],
+             ['Aeroporto BER','Trem FEX ou RB14 a partir da estação Friedrichstraße, ao lado do hotel. Horário do voo a confirmar.','']]]],
+  '']
 ];
 const TOURS = [
  ['Nuremberg',['Christkindlesmarkt (até 24/12, fecha cedo no dia 24)','Kaiserburg e vista da muralha','Albrecht-Dürer-Haus','Pausa: Lebkuchen Schmidt ou Wicklein']],
@@ -353,6 +431,7 @@ function rHoje(){
   const todoDone = D.todos.filter(t => t.done).length;
   let h = `<div class="hero"><div class="city">${mode === 'antes' ? 'Primeiro dia · ' : ''}${fmtDW(d)} · ${city}${hol ? ' · ' + hol : ''}</div><h2>${title}</h2><p>${txt}</p>
    <div class="wx">${w ? `<div class="t">${Math.round(w.max)}° <span style="font-size:20px;opacity:.8">/ ${Math.round(w.min)}°</span></div><div class="d">${WXT(w.c)}${w.p != null ? ` · chuva ou neve ${w.p}%` : ''}<br>Previsão para ${city}</div>` : `<div class="d">A previsão do tempo para ${city} aparece aqui até 16 dias antes.</div>`}</div></div>`;
+  h += `<h3 class="sub">${mode === 'antes' ? 'Plano do primeiro dia' : 'Plano de hoje'}</h3><div class="c plan">${planHtml(day)}</div>`;
   if (nexts.length) {
     const n = nexts[0];
     h += `<h3 class="sub">Próximo compromisso</h3><button class="bk next" data-edit="${n.id}"><div class="when">${fmtDW(n.date_start)}${n.time_info ? ' · ' + esc(n.time_info) : ''}</div><h4>${esc(n.title)}</h4><div class="k">${esc(KL[n.kind] || n.kind)}${n.person ? ' · ' + esc(n.person) : ''}${n.status !== 'confirmado' ? ' · <b style="color:var(--warnk)">' + (n.status === 'a reservar' ? 'ainda não reservado' : 'aguardando dados') + '</b>' : ''}</div>${n.code ? `<div style="margin-top:8px">Código <span class="code">${esc(n.code)}</span></div>` : ''}${(n.attachments || []).length ? `<div style="margin-top:10px"><span class="btn sm" data-att="${n.id}" data-i="0">${n.kind === 'trem' ? 'Ver bilhete' : n.kind === 'voo' ? 'Ver cartão de embarque' : 'Ver comprovante'}</span></div>` : ''}</button>`;
@@ -379,13 +458,20 @@ function taxi(id){
 }
 
 /* ---------- Roteiro ---------- */
+const ST = { ok:'<span class="st ok">aberto</span>', x:'<span class="st fx">fechado</span>', r:'<span class="st r">reservar</span>' };
+function planHtml(day){
+  const [,,,,,plan,note] = day;
+  return (plan || []).map(([per, items]) => `<div class="per"><div class="pl">${per}</div>${items.map(([n,t,s]) => `<div class="it${s==='x'?' off':''}"><div><b>${n}</b> ${ST[s]||''}</div>${t?`<div class="k">${t}</div>`:''}</div>`).join('')}</div>`).join('') + (note ? `<div class="tip">${note}</div>` : '');
+}
 function rRoteiro(){
-  const td = todayStr();
-  $('roteiro').innerHTML = `<h2>Roteiro</h2><p class="lede">Dia a dia, com as reservas de cada data. O dia de hoje fica destacado.</p>` + DAYS.map(([d,city,t,txt,hol]) => {
+  const td = todayStr(), open = td < START ? START : td;
+  $('roteiro').innerHTML = `<h2>Roteiro</h2><p class="lede">Toque em um dia para ver manhã, tarde e noite. <span class="st ok">aberto</span> <span class="st fx">fechado</span> <span class="st r">reservar</span></p>` + DAYS.map(day => {
+    const [d,city,t,txt,hol] = day;
     const b = timeline().filter(x => x.date_start === d && x.kind !== 'hotel' && x.kind !== 'voo');
-    const hin = D.bookings.filter(x => x.kind === 'hotel' && x.date_start === d);
+    const hin = hotelGroups(D.bookings.filter(x => x.kind === 'hotel' && x.date_start === d)).map(g => g[0]);
     const chips = [...hin.map(h => `<span>Check-in: ${esc(h.title)}</span>`), ...b.map(x => `<span class="${x.status==='confirmado'?'':'no'}">${esc(x.title)}${x.time_info?' · '+esc(x.time_info):''}</span>`)].join('');
-    return `<div class="day${d===td?' today':''}"><div class="d">${fmtD(d)}<small>${WD[pd(d).getDay()]}${d===td?' · hoje':''}</small></div><div><div class="city">${city}${hol?`<span class="hol">${hol}</span>`:''}</div><h4>${t}</h4><div>${txt}</div>${chips?`<div class="mini">${chips}</div>`:''}<div class="dayact"><a href="${maps(city + ', Alemanha')}" class="k">Ver ${city} no mapa</a></div></div></div>`;
+    return `<details class="day${d===td?' today':''}"${d===open?' open':''}><summary><div class="d">${fmtD(d)}<small>${WD[pd(d).getDay()]}${d===td?' · hoje':''}</small></div><div><div class="city">${city}${hol?`<span class="hol">${hol}</span>`:''}</div><h4>${t}</h4><div class="k">${txt}</div></div></summary>
+     <div class="dbody">${chips?`<div class="mini">${chips}</div>`:''}${planHtml(day)}<a href="${maps(city + ', Alemanha')}" class="lnk">Ver ${city} no mapa</a></div></details>`;
   }).join('');
 }
 
